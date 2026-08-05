@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>ExpenseAgent</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Equivalent of: azure-identity (Python) -->
+    <PackageReference Include="Azure.Identity" Version="1.13.1" />
+
+    <!-- Equivalent of: azure-ai-projects (Python) -->
+    <PackageReference Include="Azure.AI.Projects" Version="1.0.0-beta.5" />
+
+    <!-- Equivalent of: agent_framework core (Python) -->
+    <PackageReference Include="Microsoft.Agents.AI" Version="1.0.0-preview.*" />
+
+    <!-- Equivalent of: agent_framework.foundry (Python) -->
+    <PackageReference Include="Microsoft.Agents.AI.Foundry" Version="1.0.0-preview.*" />
+
+    <!-- Simple .env file loader, equivalent to python-dotenv -->
+    <PackageReference Include="DotNetEnv" Version="3.1.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Copy the .env and sample data file to the output directory -->
+    <None Update=".env">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="data\expenses.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>
