@@ -1,0 +1,85 @@
+{
+  "format": 1,
+  "restore": {
+    "C:\\Users\\Admin\\Downloads\\mcpnet\\mcp-integration-dotnet\\mcp-integration-dotnet\\AgentApp\\AgentApp.csproj": {}
+  },
+  "projects": {
+    "C:\\Users\\Admin\\Downloads\\mcpnet\\mcp-integration-dotnet\\mcp-integration-dotnet\\AgentApp\\AgentApp.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\Admin\\Downloads\\mcpnet\\mcp-integration-dotnet\\mcp-integration-dotnet\\AgentApp\\AgentApp.csproj",
+        "projectName": "AgentApp",
+        "projectPath": "C:\\Users\\Admin\\Downloads\\mcpnet\\mcp-integration-dotnet\\mcp-integration-dotnet\\AgentApp\\AgentApp.csproj",
+        "packagesPath": "C:\\Users\\Admin\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\Admin\\Downloads\\mcpnet\\mcp-integration-dotnet\\mcp-integration-dotnet\\AgentApp\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\Admin\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "Azure.AI.Projects": {
+              "target": "Package",
+              "version": "[2.0.0-beta.1, )"
+            },
+            "Azure.AI.Projects.OpenAI": {
+              "target": "Package",
+              "version": "[2.0.0-beta.1, )"
+            },
+            "Azure.Identity": {
+              "target": "Package",
+              "version": "[1.17.1, )"
+            },
+            "OpenAI": {
+              "target": "Package",
+              "version": "[2.8.0, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.303/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}
