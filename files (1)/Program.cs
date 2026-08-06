@@ -5,9 +5,10 @@
 //                 from pydantic import Field
 //                 from typing import Annotated)
 using System.ComponentModel;
+using System.Reflection;
 using Azure.AI.Projects;
-using Azure.Identity;
 using Microsoft.Agents.AI;
+using Microsoft.Extensions.AI;
 using DotNetEnv;
 
 namespace ExpenseAgent;
@@ -19,9 +20,8 @@ class Program
         // Load the .env file (equivalent to python-dotenv's load_dotenv())
         Env.Load();
 
-        // Load the expenses data file (equivalent to opening the expenses data file in main())
-        var dataPath = Path.Combine(AppContext.BaseDirectory, "data", "expenses.txt");
-        string expensesData = await File.ReadAllTextAsync(dataPath);
+        // Load the expenses data (embedded resource, so no dependency on bin\ output copying)
+        string expensesData = LoadEmbeddedExpensesData();
 
         // Ask the user for instructions
         Console.Write("What would you like me to do with this expenses data?\n> ");
@@ -46,7 +46,9 @@ class Program
 
         // AzureCliCredential authenticates using your `az login` session,
         // equivalent to the Python AzureCliCredential() object.
-        var credential = new AzureCliCredential();
+        // NOTE: fully qualified because Azure.Core also ships an experimental
+        // AzureCliCredential type, which otherwise collides with Azure.Identity's (CS0433).
+        var credential = new Azure.Identity.AzureCliCredential();
 
         // Initialize an agent with the tool and instructions
         AIAgent agent = new AIProjectClient(new Uri(projectEndpoint), credential)
@@ -78,6 +80,24 @@ class Program
             // Something went wrong
             Console.WriteLine(ex);
         }
+    }
+
+    // Load the sample expenses data from the embedded resource
+    // (this avoids any dependency on files being correctly copied to bin\... on build)
+    static string LoadEmbeddedExpensesData()
+    {
+        var assembly = Assembly.GetExecutingAssembly();
+
+        // Resource name = <RootNamespace>.<folder path with dots>.<filename>
+        const string resourceName = "ExpenseAgent.data.expenses.txt";
+
+        using Stream stream = assembly.GetManifestResourceStream(resourceName)
+            ?? throw new InvalidOperationException(
+                $"Could not find embedded resource '{resourceName}'. " +
+                $"Available resources: {string.Join(", ", assembly.GetManifestResourceNames())}");
+
+        using var reader = new StreamReader(stream);
+        return reader.ReadToEnd();
     }
 
     // Create a tool function for the email functionality
